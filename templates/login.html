@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureBank — Login</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f2f4f7; display: flex;
+               align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+                width: 320px; }
+        h1 { color: #1a4d8f; font-size: 22px; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box;
+                border: 1px solid #ccc; border-radius: 5px; }
+        button { width: 100%; padding: 10px; background: #1a4d8f; color: white; border: none;
+                 border-radius: 5px; font-size: 15px; cursor: pointer; margin-top: 10px; }
+        .hint { color: #888; font-size: 12px; margin-top: 14px; }
+        .error { color: #c0392b; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🏦 SecureBank</h1>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Username" value="alice">
+            <input type="password" name="password" placeholder="Password" value="password123">
+            <button type="submit">Log In</button>
+        </form>
+        <p class="hint">Demo credentials are pre-filled: alice / password123</p>
+    </div>
+</body>
+</html>

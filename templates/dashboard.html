@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureBank — Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f2f4f7; margin: 0; padding: 40px; }
+        .card { background: white; max-width: 480px; margin: 0 auto; padding: 30px 40px;
+                border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #1a4d8f; font-size: 20px; }
+        .balance { font-size: 32px; font-weight: bold; color: #2a2a2a; margin: 10px 0 30px; }
+        .danger-zone { border-top: 1px solid #eee; margin-top: 30px; padding-top: 20px; }
+        .danger-zone h2 { font-size: 14px; color: #c0392b; text-transform: uppercase; letter-spacing: 0.5px; }
+        #delete-btn { background: #e74c3c; color: white; border: none; padding: 12px 22px;
+                      border-radius: 6px; font-size: 15px; cursor: pointer; }
+        #delete-btn:hover { background: #c0392b; }
+        .logout { float: right; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <a class="logout" href="/logout">Log out</a>
+        <h1>Welcome, {{ user }} 👋</h1>
+        <div class="balance">$12,480.32</div>
+
+        <div class="danger-zone">
+            <h2>Danger Zone</h2>
+            <!-- This is the button an attacker's iframe will line up on top of.
+                 It performs a real, state-changing action with a single click,
+                 relying only on the session cookie for auth. -->
+            <form id="delete-form" action="/delete_account" method="POST">
+                <button id="delete-btn" type="submit">Delete My Account</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
